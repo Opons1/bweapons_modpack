@@ -389,6 +389,9 @@ function bweapons.register_weapon(def)
         on_use = function(itemstack, user, pointed_thing)
 
             if not user then return end
+            if type(user) ~= "userdata" and not user:is_player() then
+                return false
+            end
 
             local playername = user:get_player_name()
             local inv = user:get_inventory()
